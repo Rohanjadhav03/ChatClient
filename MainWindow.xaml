@@ -1,0 +1,56 @@
+﻿<Window x:Class="ChatClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ChatClient"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top controls: Host/Port, Username, Connect -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
+            <TextBlock VerticalAlignment="Center" Text="Server:" Margin="0,0,6,0"/>
+            <TextBox Width="130" Text="{Binding ServerHostPort, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock VerticalAlignment="Center" Text="  Name:" Margin="10,0,6,0"/>
+            <TextBox Width="120" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Connect" Command="{Binding ConnectCommand}" Margin="10,0,0,0" Width="80"/>
+            <Button Content="Disconnect" Command="{Binding DisconnectCommand}" Margin="6,0,0,0" Width="90"/>
+        </StackPanel>
+
+        <!-- Messages list -->
+        <Border Grid.Row="1" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="6" Padding="8" Background="White">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Messages}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,6,0,6">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontWeight="Bold" Text="{Binding Sender}" />
+                                    <TextBlock Foreground="Gray" Margin="8,0,0,0" Text="{Binding SentAt, StringFormat='{}{0:HH:mm:ss}'}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Send area -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBox x:Name="MessageTextBox"
+                     Text="{Binding OutgoingText, UpdateSourceTrigger=PropertyChanged}"
+                     KeyDown="MessageTextBox_KeyDown"
+                     Width="330" Height="36" VerticalContentAlignment="Center"
+                     HorizontalAlignment="Left" />
+            <Button Content="Send" Command="{Binding SendCommand}" Margin="8,0,0,0" Width="90" Height="36"/>
+            <Button Content="Save" Margin="8,0,0,0" Width="60" Height="36" Command="{Binding SaveHistoryCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
